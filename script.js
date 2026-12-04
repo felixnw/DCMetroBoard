@@ -11,6 +11,19 @@ let destinations;
 let trainRefreshInterval;
 let alertRefreshInterval;
 
+// Get API Key from URL if available
+// 1. Parse query string from current URL
+const urlParams = new URLSearchParams(window.location.search);
+
+// 2. Get the value of apiKey
+const keyValue = urlParams.get('apiKey');
+
+// 3. Save to localStorage if it exists and we don't already have a key
+if (keyValue  && !localStorage.getItem('api_key')) {
+  localStorage.setItem('api_key', keyValue);
+}
+
+
 // Function to create a delay for a specified number of milliseconds
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
